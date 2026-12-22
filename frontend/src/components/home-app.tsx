@@ -1070,6 +1070,8 @@ export default function HomeApp({ agentLink, agentLocked, preview }: {
     }
   };
 
+  const [homeMode, setHomeMode] = useState<"standard" | "live">("standard");
+
   if (isPending || !session?.user) {
     return (
       <div className="flex min-h-screen items-center justify-center p-4">
@@ -1087,8 +1089,6 @@ export default function HomeApp({ agentLink, agentLocked, preview }: {
         minutes: billingSummary.max_youtube_duration_seconds / 60,
       })
     : null;
-
-  const [homeMode, setHomeMode] = useState<"standard" | "live">("standard");
 
   return (
     <AppShell tour={{ busy: hasSource || isLoading || upgradeReason !== null, onWorkflow: previewWorkflow, onEnd: endTour, onSettingsSection: openSettingsSection }}>
